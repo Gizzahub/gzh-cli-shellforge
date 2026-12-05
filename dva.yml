@@ -1,0 +1,17 @@
+ci:
+  profiles:
+    check:
+      description: Run local vet and pinned golangci-lint
+      timeout: 10m
+      steps:
+        - name: vet
+          run: make vet
+        - name: lint
+          run: '"${GOLANGCI_LINT_BIN:-./bin/tools/golangci-lint}" run ./...'
+          depends_on: [vet]
+    github-test:
+      description: Run the GitHub race suite and write Codecov input
+      timeout: 15m
+      steps:
+        - name: race-tests
+          run: go test -v -race -coverprofile=coverage.out ./...

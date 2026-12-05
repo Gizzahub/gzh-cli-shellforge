@@ -29,8 +29,8 @@ vet: ## Run go vet
 quality: fmt lint test format-md-check mdformat-install-test markdown-selector-test test-startup-protocol ## Run all quality checks (fmt + lint + test + Markdown contract)
 	@echo "✅ All quality checks passed"
 
-check: vet lint ## Quick check (vet + lint, no tests)
-	@echo "✅ Quick checks passed"
+check: install-lint ## Quick check (vet + lint, no tests)
+	GOLANGCI_LINT_BIN="$(GOLANGCI_LINT_BIN)" dva ci check
 
 # ==============================================================================
 # Diff-Aware Checks (faster for incremental development)

@@ -584,8 +584,8 @@ ______________________________________________________________________
 
 - **[Developer Documentation](docs/dev/)** - Complete developer guide
 - **[Architecture](docs/dev/00-architecture.md)** - System design
-- **[Testing Guide](docs/dev/20-testing-guide.md)** - Testing best practices
-- **[Code Style](docs/dev/40-code-style.md)** - Style guidelines
+- **[Testing Guide](docs/dev/CONTRIBUTING.md#testing)** - Testing best practices
+- **[Code Style](docs/dev/CONTRIBUTING.md#code-style)** - Style guidelines
 
 ______________________________________________________________________
 

@@ -23,6 +23,10 @@ LLM-optimized guidance for working with this repository.
 
 ______________________________________________________________________
 
+Use [the CI declaration](dva.yml) and `dva ci --list --json` to choose a gate.
+Follow `quality:verification-workflow` for evidence. The optional `dva ci context`
+profile requires CE and checks resolved documentation references locally.
+
 ## Project Context
 
 **Binary**: `gz-shellforge`

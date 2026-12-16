@@ -89,25 +89,17 @@ ______________________________________________________________________
 
 ## Development Workflow
 
-### Quick Reference
+### Verification sources
 
-```bash
-# Before every commit (CRITICAL)
-make quality    # fmt + lint + test
-
-# Development cycle
-make dev-fast   # format + unit tests only
-make dev        # format + lint + test
-
-# Build & test
-make build
-make test
-make test-coverage
-```
+For source changes, the pre-commit gate is the `quality` target in
+[quality rules](.make/quality.mk). The shorter `check` target prepares the
+pinned linter and delegates to the [CI declaration](dva.yml). It cannot
+satisfy the full quality gate. Keep the documentation-only exception above.
+See [development targets](.make/dev.mk) and [test targets](.make/test.mk)
+for the local loop and coverage.
 
 ### Critical Requirements
 
-- Always run `make quality` before commit
 - Test coverage: 80%+ for core logic
 - **Sanitize shell inputs** - prevent command injection
 - **Safe file operations** - validate paths, check permissions

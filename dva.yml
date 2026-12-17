@@ -4,7 +4,7 @@ ci:
     vet:
       run: "make vet"
     lint:
-      run: "\"${GOLANGCI_LINT_BIN:-./bin/tools/golangci-lint}\" run ./..."
+      run: 'if [ -n "${GOLANGCI_LINT_BIN:-}" ]; then "$GOLANGCI_LINT_BIN" run ./...; else make lint; fi'
     race-tests:
       run: "go test -v -race -coverprofile=coverage.out ./..."
     staged-diff:

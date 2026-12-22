@@ -9,6 +9,7 @@ linters:
   enable:
     - bodyclose
     - contextcheck
+    - depguard
     - durationcheck
     - errcheck
     - errname
@@ -50,6 +51,42 @@ linters:
               desc: Use stdlib errors instead
             - pkg: io/ioutil
               desc: Deprecated. Use io or os package instead
+        # The layer directions of docs/dev/README.md "Layer Constraints".
+        domain-layer:
+          list-mode: lax
+          files:
+            - "**/internal/domain/**/*.go"
+          deny:
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/app
+              desc: The domain layer must not import the app layer
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/infra
+              desc: The domain layer must not import the infrastructure layer
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/cli
+              desc: The domain layer must not import the CLI layer
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/pkg/cmd
+              desc: The domain layer must not import the CLI layer
+        # App tests may wire real infrastructure adapters.
+        app-layer:
+          list-mode: lax
+          files:
+            - "**/internal/app/**/*.go"
+            - "!$test"
+          deny:
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/infra
+              desc: The app layer defines interfaces; infrastructure implements them
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/cli
+              desc: The app layer must not import the CLI layer
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/pkg/cmd
+              desc: The app layer must not import the CLI layer
+        infra-layer:
+          list-mode: lax
+          files:
+            - "**/internal/infra/**/*.go"
+          deny:
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/cli
+              desc: The infrastructure layer must not import the CLI layer
+            - pkg: github.com/gizzahub/gzh-cli-shellforge/pkg/cmd
+              desc: The infrastructure layer must not import the CLI layer
     dupl:
       threshold: 100
     errcheck:

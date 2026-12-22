@@ -55,7 +55,7 @@ linters:
         domain-layer:
           list-mode: lax
           files:
-            - "**/internal/domain/**/*.go"
+            - "**/internal/domain/**"
           deny:
             - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/app
               desc: The domain layer must not import the app layer
@@ -69,7 +69,7 @@ linters:
         app-layer:
           list-mode: lax
           files:
-            - "**/internal/app/**/*.go"
+            - "**/internal/app/**"
             - "!$test"
           deny:
             - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/infra
@@ -81,7 +81,7 @@ linters:
         infra-layer:
           list-mode: lax
           files:
-            - "**/internal/infra/**/*.go"
+            - "**/internal/infra/**"
           deny:
             - pkg: github.com/gizzahub/gzh-cli-shellforge/internal/cli
               desc: The infrastructure layer must not import the CLI layer
